@@ -1,135 +1,198 @@
 const site = {
   "members": [
     {
+      "zh": "王筱晴",
+      "en": "",
+      "group": "masters",
+      "cohort": "M1",
+      "photo": ""
+    },
+    {
+      "zh": "謝沛謙",
+      "en": "",
+      "group": "masters",
+      "cohort": "M1",
+      "photo": ""
+    },
+    {
+      "zh": "陳俊瑋",
+      "en": "",
+      "group": "masters",
+      "cohort": "M1",
+      "photo": ""
+    },
+    {
+      "zh": "劉松樺",
+      "en": "",
+      "group": "masters",
+      "cohort": "M2",
+      "photo": ""
+    },
+    {
+      "zh": "羅郁謙",
+      "en": "",
+      "group": "masters",
+      "cohort": "M2",
+      "photo": ""
+    },
+    {
+      "zh": "張庭榕",
+      "en": "",
+      "group": "masters",
+      "cohort": "M2",
+      "photo": ""
+    },
+    {
+      "zh": "黃任頡",
+      "en": "",
+      "group": "masters",
+      "cohort": "M2",
+      "photo": ""
+    },
+    {
+      "zh": "魏子元",
+      "en": "",
+      "group": "masters",
+      "cohort": "M2",
+      "photo": ""
+    },
+    {
+      "zh": "李承峻",
+      "en": "",
+      "group": "masters",
+      "cohort": "M2",
+      "photo": ""
+    },
+    {
       "zh": "許惟竣",
       "en": "Wei-Chun Hsu",
-      "group": "masters",
+      "group": "alumni",
       "cohort": "M2",
       "photo": "assets/people/wei-chun-hsu.webp"
     },
     {
       "zh": "張均宥",
       "en": "Chun-Yu Chang",
-      "group": "masters",
+      "group": "alumni",
       "cohort": "M2",
       "photo": "assets/people/chun-yu-chang.webp"
     },
     {
       "zh": "林佳儀",
       "en": "Jia-Yi Lin",
-      "group": "masters",
+      "group": "alumni",
       "cohort": "M2",
       "photo": "assets/people/jia-yi-lin.webp"
     },
     {
       "zh": "吳佳穎",
       "en": "Chia-Ying Wu",
-      "group": "masters",
+      "group": "alumni",
       "cohort": "M2",
       "photo": "assets/people/chia-ying-wu.webp"
     },
     {
       "zh": "呂懿麟",
       "en": "Yi-Lin Lu",
-      "group": "masters",
+      "group": "alumni",
       "cohort": "M1",
       "photo": "assets/people/yi-lin-lu.webp"
     },
     {
       "zh": "洪若綺",
       "en": "Ruo-Qi Hong",
-      "group": "masters",
+      "group": "alumni",
       "cohort": "M1",
       "photo": "assets/people/ruo-qi-hong.webp"
     },
     {
       "zh": "陳諮嫻",
       "en": "Zi-Xian Chen",
-      "group": "masters",
+      "group": "alumni",
       "cohort": "M1",
       "photo": "assets/people/zi-xian-chen.webp"
     },
     {
       "zh": "郭昱岑",
       "en": "Yu-Cen Kuo",
-      "group": "masters",
+      "group": "alumni",
       "cohort": "M1",
       "photo": ""
     },
     {
       "zh": "林楷勛",
       "en": "Kai-Hsun Lin",
-      "group": "masters",
+      "group": "alumni",
       "cohort": "M1",
       "photo": "assets/people/kai-hsun-lin.webp"
     },
     {
       "zh": "陳昕",
       "en": "Shin Chen",
-      "group": "undergrad",
+      "group": "alumni",
       "cohort": "",
       "photo": "assets/people/shin-chen.webp"
     },
     {
       "zh": "彭子芸",
       "en": "Zi-Yun Peng",
-      "group": "undergrad",
+      "group": "alumni",
       "cohort": "",
       "photo": "assets/people/zi-yun-peng.webp"
     },
     {
       "zh": "陳妍蓁",
       "en": "Yan-Zhen Chen",
-      "group": "undergrad",
+      "group": "alumni",
       "cohort": "",
       "photo": "assets/people/yan-zhen-chen.webp"
     },
     {
       "zh": "林泓甫",
       "en": "Hong-Fu Lin",
-      "group": "undergrad",
-      "cohort": "",
+      "group": "masters",
+      "cohort": "M2",
       "photo": "assets/people/hong-fu-lin.webp"
     },
     {
       "zh": "蕭文喧",
       "en": "Wen-Xuan Xiao",
-      "group": "undergrad",
+      "group": "alumni",
       "cohort": "",
       "photo": ""
     },
     {
       "zh": "江上豪",
       "en": "Shang-Hao Chiang",
-      "group": "undergrad",
+      "group": "alumni",
       "cohort": "",
       "photo": "assets/people/shang-hao-chiang.webp"
     },
     {
       "zh": "李心蘋",
       "en": "Hsin-Ping Lee",
-      "group": "undergrad",
+      "group": "alumni",
       "cohort": "",
       "photo": ""
     },
     {
       "zh": "曾宥翔",
       "en": "You-Shiang Tseng",
-      "group": "undergrad",
-      "cohort": "",
+      "group": "masters",
+      "cohort": "M2",
       "photo": "assets/people/you-shiang-tseng.webp"
     },
     {
       "zh": "陳筱媛",
       "en": "Siao-Yuan Chen",
-      "group": "undergrad",
+      "group": "alumni",
       "cohort": "",
       "photo": ""
     },
     {
       "zh": "孫浩倫",
       "en": "Hao-Lun Sun",
-      "group": "undergrad",
+      "group": "alumni",
       "cohort": "",
       "photo": ""
     },
@@ -1095,5 +1158,79 @@ const site = {
     "facultyUrl": "https://mse.fcu.edu.tw/teachers-detail/?id=T08190&unit_id=CS03",
     "orcidUrl": "https://orcid.org/0000-0001-5665-6496",
     "departmentUrl": "https://mse.fcu.edu.tw/"
-  }
+  },
+  "research": [
+    {
+      "src": "assets/topic0.webp",
+      "papers": [
+        "10.1016/j.sna.2024.115179",
+        "10.1021/acsomega.0c04938"
+      ],
+      "titleZh": "低維度半導體",
+      "titleEn": "Low-dimensional semiconductors",
+      "captionZh": "二維材料與氣體感測",
+      "captionEn": "2D materials for gas sensing",
+      "bodyZh": "當半導體薄到只剩一層原子，表面吸附的分子就可能改變電子傳輸。我們以單層 B₂CO 與兩面由不同元素組成的 Janus 材料為例，比較氣體吸附前後的電子結構，評估感測器辨識不同氣體的能力。",
+      "bodyEn": "Gas adsorption can change how electrons move through an atomically thin semiconductor. We compare the electronic structure of B₂CO monolayers and Janus materials before and after adsorption to assess how well they distinguish between gases."
+    },
+    {
+      "src": "assets/topic1.webp",
+      "papers": [
+        "10.1016/j.ijhydene.2026.156950",
+        "10.1021/acsanm.6c01466"
+      ],
+      "titleZh": "多元合金",
+      "titleEn": "Multielement alloys",
+      "captionZh": "合金表面與催化反應",
+      "captionEn": "Alloy surfaces and catalysis",
+      "bodyZh": "同一種合金表面，不同位置的原子組合可能讓催化反應走上不同路徑。我們模擬含鈀合金表面的甲酸氧化反應，比較不同金屬組成對催化活性與一氧化碳吸附的影響。",
+      "bodyEn": "Atoms in different arrangements can favor different reaction pathways on the same alloy. We model formic acid oxidation on palladium-based alloys to see how the choice of metals affects catalytic activity and carbon monoxide adsorption."
+    },
+    {
+      "src": "assets/topic2.webp",
+      "papers": [
+        "10.1039/d1cp01276b",
+        "10.1016/j.cej.2025.170510"
+      ],
+      "titleZh": "金屬有機框架",
+      "titleEn": "Metal–organic frameworks",
+      "captionZh": "氣體吸附與分子儲存",
+      "captionEn": "Gas adsorption and storage",
+      "bodyZh": "金屬離子與有機配體組成的多孔框架，提供了許多可容納氣體分子的位置。我們用週期性密度泛函理論計算，分析甲烷在 Ni-MOF-74 孔道中的吸附行為，也研究金屬有機框架在光電化學水分解中的作用。",
+      "bodyEn": "Metal ions and organic linkers form porous frameworks with many binding sites. We use periodic density functional theory to study methane adsorption in Ni-MOF-74 and investigate how metal–organic frameworks contribute to photoelectrochemical water splitting."
+    },
+    {
+      "src": "assets/topic3.webp",
+      "papers": [
+        "10.1021/acsaem.5c02570",
+        "10.1016/j.ijhydene.2025.153002"
+      ],
+      "titleZh": "能源材料",
+      "titleEn": "Energy materials",
+      "captionZh": "光催化產氫與能源轉換",
+      "captionEn": "Hydrogen and energy conversion",
+      "bodyZh": "兩種半導體接合時，界面的電子結構會影響光生電子與電洞如何移動。我們比較不同異質結構的能帶排列與載子遷移率，評估利用太陽光分解水、產生氫氣的可行性。",
+      "bodyEn": "When two semiconductors meet, their interface influences the motion of electrons and holes generated by light. We compare band alignment and carrier mobility in different heterostructures to evaluate their potential for producing hydrogen through solar water splitting."
+    },
+    {
+      "titleZh": "半導體薄膜成長",
+      "titleEn": "",
+      "captionZh": "半導體薄膜成長",
+      "captionEn": "",
+      "bodyZh": "半導體薄膜成長",
+      "bodyEn": "",
+      "papers": [],
+      "src": "media/f90f278bdb9d601976f595e89227ab0f.png"
+    },
+    {
+      "titleZh": "記憶體元件",
+      "titleEn": "",
+      "captionZh": "記憶體元件",
+      "captionEn": "",
+      "bodyZh": "記憶體元件",
+      "bodyEn": "",
+      "papers": [],
+      "src": "media/0d6272901a9e041335ecec6c85e6087c.png"
+    }
+  ]
 };

@@ -32,12 +32,14 @@ const label=item=>tr(item.zh,item.en);
 const field=key=>label(copy[key]);
 const htmlField=key=>esc(field(key));
 const localImage=src=>{ const path=String(src||'').replace(/^\//,''); return /^(?:assets|media)\/(?:[\w-]+\/)*[\w.-]+\.(?:webp|png|jpe?g|gif|avif)$/i.test(path) ? (window.ASMD_PREVIEW_ASSETS?.[path] || path) : ''; };
-const subjectAreas=[
- ['10.1016/j.sna.2024.115179','10.1021/acsomega.0c04938'],
- ['10.1016/j.ijhydene.2026.156950','10.1021/acsanm.6c01466'],
- ['10.1039/d1cp01276b','10.1016/j.cej.2025.170510'],
- ['10.1021/acsaem.5c02570','10.1016/j.ijhydene.2025.153002']
-].map((papers,i)=>({key:'topic'+(i+1),papers}));
+// ASMD_DYNAMIC_RESEARCH_V1
+const legacyTopicPapers=[["10.1016/j.sna.2024.115179","10.1021/acsomega.0c04938"],["10.1016/j.ijhydene.2026.156950","10.1021/acsanm.6c01466"],["10.1039/d1cp01276b","10.1016/j.cej.2025.170510"],["10.1021/acsaem.5c02570","10.1016/j.ijhydene.2025.153002"]];
+const subjectAreas=Array.isArray(site.research)?site.research:legacyTopicPapers.map((papers,i)=>{
+ const key='topic'+(i+1),r={src:'assets/topic'+i+'.webp',papers};
+ for(const part of ['Title','Caption','Body']){const item=copy[key+part]||{},base=part.toLowerCase();r[base+'Zh']=item.zh||'';r[base+'En']=item.en||'';}
+ return r;
+});
+const topicImage=item=>localImage(item.src)||localImage('assets/lattice.webp');
 
 function paperLink(p){
  const raw=p.link || (p.doi ? 'https://doi.org/'+p.doi : '');
@@ -102,11 +104,12 @@ function swipe(el,action){
 }
 swipe($('.hero'),d=>setSlide(slide+d));
 function renderResearch(){
- $('#topics').innerHTML=subjectAreas.map(({key},i)=>
-   '<button class="topic" data-topic="'+i+'"><span class="photo-frame"><img src="'+localImage('assets/topic'+i+'.webp')+'" alt=""></span>'+
-   '<strong>'+htmlField(key+'Title')+icon('plus')+'</strong><span class="detail">'+htmlField(key+'Caption')+'</span></button>'
- ).join('');
+ $('#topics').innerHTML=subjectAreas.map((item,i)=>
+   '<button class="topic" data-topic="'+i+'"><span class="photo-frame"><img src="'+topicImage(item)+'" alt=""></span>'+
+   '<strong>'+esc(tr(item.titleZh,item.titleEn))+icon('plus')+'</strong><span class="detail">'+esc(tr(item.captionZh,item.captionEn))+'</span></button>'
+ ).join('') || '<p class="note">'+tr('研究方向即將更新。','Research areas will be updated soon.')+'</p>';
 }
+
 function renderNews(){
  $('#news').hidden=!news.length;
  if(!news.length)return;
@@ -216,12 +219,14 @@ function openModal(html,light=false){
 }
 function openTopic(i){
  const item=subjectAreas[i];
- const related=item.papers.map(doi=>publications.find(p=>p.doi===doi)).filter(Boolean);
+ if(!item)return;
+ const related=(item.papers||[]).map(doi=>publications.find(p=>String(p.doi||'').toLowerCase()===String(doi).toLowerCase())).filter(Boolean);
  const articles=related.map(p=>'<a'+paperLink(p)+'>'+esc(p.title)+'<span>'+esc(p.journal)+' · '+esc(p.year)+'</span></a>').join('');
- openModal('<img class="modal-cover" src="'+localImage('assets/topic'+i+'.webp')+'" alt="'+tr('材料結構示意圖','Illustrative rendering')+'">'+
-   '<div class="modal-text"><h2 id="modal-title">'+htmlField(item.key+'Title')+'</h2><p>'+htmlField(item.key+'Body')+'</p>'+
+ openModal('<img class="modal-cover" src="'+topicImage(item)+'" alt="'+tr('材料結構示意圖','Illustrative rendering')+'">'+
+   '<div class="modal-text"><h2 id="modal-title">'+esc(tr(item.titleZh,item.titleEn))+'</h2><p>'+esc(tr(item.bodyZh,item.bodyEn))+'</p>'+
    (articles?'<h3>'+tr('相關論文','Related publications')+'</h3><div class="related">'+articles+'</div>':'')+'</div>');
 }
+
 function timeline(key){
  const lines=field(key).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
  return '<dl class="timeline">'+lines.map(line=>{
