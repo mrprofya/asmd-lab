@@ -1,6 +1,13 @@
 const site = {
   "members": [
     {
+      "zh": "吳傳翔",
+      "en": "",
+      "group": "phd",
+      "cohort": "D2",
+      "photo": ""
+    },
+    {
       "zh": "王筱晴",
       "en": "",
       "group": "masters",
@@ -1214,23 +1221,33 @@ const site = {
     },
     {
       "titleZh": "半導體薄膜成長",
-      "titleEn": "",
+      "titleEn": "Semiconductor thin film deposition",
       "captionZh": "半導體薄膜成長",
-      "captionEn": "",
+      "captionEn": "Semiconductor thin film deposition",
       "bodyZh": "半導體薄膜成長",
-      "bodyEn": "",
+      "bodyEn": "Semiconductor thin film deposition",
       "papers": [],
       "src": "media/f90f278bdb9d601976f595e89227ab0f.png"
     },
     {
       "titleZh": "記憶體元件",
-      "titleEn": "",
+      "titleEn": "Memory device",
       "captionZh": "記憶體元件",
-      "captionEn": "",
+      "captionEn": "Memory device",
       "bodyZh": "記憶體元件",
-      "bodyEn": "",
+      "bodyEn": "Memory device",
       "papers": [],
       "src": "media/0d6272901a9e041335ecec6c85e6087c.png"
+    },
+    {
+      "titleZh": "量子電容",
+      "titleEn": "Quantum capacitance",
+      "captionZh": "量子電容",
+      "captionEn": "Quantum capacitance",
+      "bodyZh": "量子電容",
+      "bodyEn": "Quantum capacitance",
+      "papers": [],
+      "src": ""
     }
   ]
 };

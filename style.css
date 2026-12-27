@@ -247,3 +247,7 @@ dialog.lightbox{width:fit-content;background:#061727;color:white;max-width:94vw;
 .photo-controls p{text-align:center;color:#b4c4d1;font-size:.88rem;margin-top:.2rem}
 .photo-controls>div:only-child{width:100%}
 
+
+/* ASMD_MEMBER_GROUPS_V4 */
+#team .tabs{flex-wrap:wrap;row-gap:.2rem}
+#team .tabs button{white-space:nowrap}
