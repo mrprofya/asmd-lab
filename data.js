@@ -1130,7 +1130,7 @@ const site = {
     },
     "piCareer": {
       "label": "主持人 · 研究與教學經歷（每行一筆，年份後加空格）",
-      "zh": "2026-now 逢甲大學材料科學與工程學系 教授\n2024-now 逢甲大學材料科學與工程學系 系主任\n2023-2026 逢甲大學材料科學與工程學系 副教授\n2020–2023逢甲大學材料科學與工程學系 助理教授\n2018–2020 日本物質・材料研究機構第一原理模擬團隊 客座研究員\n2016–2020 國立臺灣科技大學化學工程系 博士後研究員\n2011–2012 國立臺灣師範大學化學系 研究助理",
+      "zh": "2026-now 逢甲大學材料科學與工程學系 教授\n2024-now 逢甲大學材料科學與工程學系 系主任\n2023-2026 逢甲大學材料科學與工程學系 副教授\n2020–2023 逢甲大學材料科學與工程學系 助理教授\n2018–2020 日本物質・材料研究機構第一原理模擬團隊 客座研究員\n2016–2020 國立臺灣科技大學化學工程系 博士後研究員\n2011–2012 國立臺灣師範大學化學系 研究助理",
       "en": "2026-now Professor, Department of Materials Science and Engineering, Feng Chia University\n2024-now Department Chairman, , Department of Materials Science and Engineering, Feng Chia University\n2023–2026 Associate professor, Department of Materials Science and Engineering, Feng Chia University\n2020–2023 Assistant professor, Department of Materials Science and Engineering, Feng Chia University\n2018–2020 Guest researcher, First-Principles Simulation Group, National Institute for Materials Science, Japan\n2016–2020 Postdoctoral fellow in Chemical Engineering, National Taiwan University of Science and Technology\n2011–2012 Research assistant in Chemistry, National Taiwan Normal University"
     },
     "piEducation": {
@@ -1273,7 +1273,7 @@ const site = {
       "positionEn": "Department of Materials Science and Engineering, Feng Chia University",
       "bioZh": "葉丞豪教授於國立臺灣師範大學取得化學博士學位，曾在國立臺灣科技大學從事博士後研究，並赴日本物質・材料研究機構擔任客座研究員。自 2020 年起在逢甲大學任教，研究涵蓋半導體元件模擬、高熵合金、化學感測與氫能源。",
       "bioEn": "Prof. Yeh received his PhD in chemistry from National Taiwan Normal University. He studied surface chemistry at Taiwan Tech and conducted first-principles simulations at Japan’s National Institute for Materials Science. His group at Feng Chia University studies semiconductors, high-entropy alloys, chemical sensing and hydrogen energy.",
-      "careerZh": "2026-now 逢甲大學材料科學與工程學系 教授\n2024-now 逢甲大學材料科學與工程學系 系主任\n2023-2026 逢甲大學材料科學與工程學系 副教授\n2020–2023逢甲大學材料科學與工程學系 助理教授\n2018–2020 日本物質・材料研究機構第一原理模擬團隊 客座研究員\n2016–2020 國立臺灣科技大學化學工程系 博士後研究員\n2011–2012 國立臺灣師範大學化學系 研究助理",
+      "careerZh": "2026-now 逢甲大學材料科學與工程學系 教授\n2024-now 逢甲大學材料科學與工程學系 系主任\n2023-2026 逢甲大學材料科學與工程學系 副教授\n2020–2023 逢甲大學材料科學與工程學系 助理教授\n2018–2020 日本物質・材料研究機構第一原理模擬團隊 客座研究員\n2016–2020 國立臺灣科技大學化學工程系 博士後研究員\n2011–2012 國立臺灣師範大學化學系 研究助理",
       "careerEn": "2026-now Professor, Department of Materials Science and Engineering, Feng Chia University\n2024-now Department Chairman, , Department of Materials Science and Engineering, Feng Chia University\n2023–2026 Associate professor, Department of Materials Science and Engineering, Feng Chia University\n2020–2023 Assistant professor, Department of Materials Science and Engineering, Feng Chia University\n2018–2020 Guest researcher, First-Principles Simulation Group, National Institute for Materials Science, Japan\n2016–2020 Postdoctoral fellow in Chemical Engineering, National Taiwan University of Science and Technology\n2011–2012 Research assistant in Chemistry, National Taiwan Normal University",
       "educationZh": "2012–2016 國立臺灣師範大學化學系 博士\n2009–2011 國立臺灣師範大學化學系 碩士\n2004–2008 國立高雄大學應用化學系 學士",
       "educationEn": "2012–2016 PhD in Chemistry, National Taiwan Normal University\n2009–2011 MS in Chemistry, National Taiwan Normal University\n2004–2008 BS in Applied Chemistry, National University of Kaohsiung"
