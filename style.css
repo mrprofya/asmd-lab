@@ -251,3 +251,30 @@ dialog.lightbox{width:fit-content;background:#061727;color:white;max-width:94vw;
 /* ASMD_MEMBER_GROUPS_V4 */
 #team .tabs{flex-wrap:wrap;row-gap:.2rem}
 #team .tabs button{white-space:nowrap}
+
+/* ASMD_CUSTOM_PAGES_V6 */
+.custom-page{border-top:1px solid var(--rule)}
+.custom-page .heading{margin-bottom:1.35rem}
+.custom-intro{white-space:pre-wrap;max-width:85ch;color:var(--body);line-height:1.85;font-size:1.06rem;margin-bottom:1.8rem}
+.custom-entries{display:grid}
+.custom-entry{padding:1.5rem 0;border-top:1px solid var(--rule);display:grid;gap:1.5rem;align-items:start}
+.custom-entry:last-child{padding-bottom:0}
+.custom-entry.has-image{grid-template-columns:minmax(0,1fr) minmax(12rem,18rem)}
+.custom-entry-text{min-width:0}
+.custom-entry h3{font-size:clamp(1.12rem,1.8vw,1.42rem);line-height:1.45;color:var(--ink);font-weight:700}
+.custom-entry p{white-space:pre-wrap;margin-top:.6rem;color:var(--body);line-height:1.85}
+.custom-entry-link{display:inline-flex;margin-top:.72rem;width:fit-content;max-width:100%;white-space:normal;text-align:left}
+.custom-entry-image{width:100%;max-height:18rem;object-fit:contain;object-position:center;border-radius:8px;background:var(--tint)}
+@media(max-width:680px){
+ .custom-entry.has-image{grid-template-columns:1fr}
+ .custom-entry-image{width:min(100%,30rem)}
+ .custom-entry{gap:.8rem;padding:1.2rem 0}
+}
+
+/* ASMD_INVESTIGATORS_V7 */
+.investigator-block+.investigator-block{border-top:1px solid var(--rule);padding-top:2.6rem}
+.investigator-block+.investigator-block .bio h3{margin-top:0}
+.investigator-block .bio-text,.investigator-block .pi-pos{white-space:pre-line;overflow-wrap:anywhere}
+.investigator-actions{flex-wrap:wrap;margin-top:1rem}
+.timeline .undated{display:block}
+.timeline .undated dt:empty{display:none}

@@ -241,3 +241,21 @@
   :lang(en) .hero-actions .button{font-size:.875rem;letter-spacing:-.025em}
 }
 
+
+/* ASMD_CUSTOM_NAV_V6: keep existing desktop navigation if it fits. */
+@media(min-width:1081px){
+ header.asmd-has-custom .brand,header.asmd-has-custom .top-actions{flex-shrink:0}
+ header.asmd-has-custom nav{min-width:0;flex-shrink:1;gap:clamp(.85rem,1.25vw,1.6rem);overflow:hidden}
+ header.asmd-has-custom nav a{flex:none}
+ header.asmd-nav-compact #menu{display:flex;width:2.6rem;height:2.8rem;align-items:center;justify-content:center}
+ header.asmd-nav-compact #menu .icon{width:1.7rem;height:1.7rem}
+ header.asmd-nav-compact nav{display:none;position:absolute;top:100%;left:0;right:0;height:auto;padding:.5rem var(--gutter) 1rem;background:white;box-shadow:0 20px 25px #0d223423;border-top:1px solid var(--rule);font-size:1rem;max-height:calc(100svh - var(--nav));overflow:auto}
+ header.asmd-nav-compact nav.is-open{display:block}
+ header.asmd-nav-compact nav a{padding:.85rem .25rem;height:auto;white-space:normal;overflow-wrap:anywhere}
+ header.asmd-nav-compact nav a:after{display:none}
+ header.asmd-nav-compact nav a+a{border-top:1px solid #e2eaed}
+ header.asmd-nav-compact nav a.compact-contact{display:none}
+}
+@media(max-width:1080px){
+ header.asmd-has-custom nav a{white-space:normal;overflow-wrap:anywhere}
+}

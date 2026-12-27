@@ -8,27 +8,6 @@ const site = {
       "photo": ""
     },
     {
-      "zh": "王筱晴",
-      "en": "",
-      "group": "masters",
-      "cohort": "M1",
-      "photo": ""
-    },
-    {
-      "zh": "謝沛謙",
-      "en": "",
-      "group": "masters",
-      "cohort": "M1",
-      "photo": ""
-    },
-    {
-      "zh": "陳俊瑋",
-      "en": "",
-      "group": "masters",
-      "cohort": "M1",
-      "photo": ""
-    },
-    {
       "zh": "劉松樺",
       "en": "",
       "group": "masters",
@@ -61,13 +40,41 @@ const site = {
       "en": "",
       "group": "masters",
       "cohort": "M2",
-      "photo": ""
+      "photo": "media/0d6f99f276859003b06e0e76bdab2845.jpg"
     },
     {
       "zh": "李承峻",
       "en": "",
       "group": "masters",
       "cohort": "M2",
+      "photo": "media/a865b952c260553b2731dd639460d018.jpg"
+    },
+    {
+      "zh": "謝沛謙",
+      "en": "",
+      "group": "masters",
+      "cohort": "M1",
+      "photo": ""
+    },
+    {
+      "zh": "王筱晴",
+      "en": "",
+      "group": "masters",
+      "cohort": "M1",
+      "photo": ""
+    },
+    {
+      "zh": "陳俊瑋",
+      "en": "",
+      "group": "masters",
+      "cohort": "M1",
+      "photo": "media/3be97cb183f9d849b563ebf2ae110706.jpg"
+    },
+    {
+      "zh": "圍鎔語",
+      "en": "",
+      "group": "masters",
+      "cohort": "M0",
       "photo": ""
     },
     {
@@ -1248,6 +1255,28 @@ const site = {
       "bodyEn": "Quantum capacitance",
       "papers": [],
       "src": ""
+    }
+  ],
+  "customPages": [],
+  "investigators": [
+    {
+      "portrait": "assets/yeh.webp",
+      "facultyUrl": "https://mse.fcu.edu.tw/teachers-detail/?id=T08190&unit_id=CS03",
+      "orcidUrl": "https://orcid.org/0000-0001-5665-6496",
+      "websiteUrl": "",
+      "email": "",
+      "extraZh": "",
+      "extraEn": "",
+      "zh": "葉丞豪 教授",
+      "en": "Prof. Chen-Hao Yeh",
+      "positionZh": "Chen-Hao Yeh　｜　逢甲大學材料科學與工程學系",
+      "positionEn": "Department of Materials Science and Engineering, Feng Chia University",
+      "bioZh": "葉丞豪教授於國立臺灣師範大學取得化學博士學位，曾在國立臺灣科技大學從事博士後研究，並赴日本物質・材料研究機構擔任客座研究員。自 2020 年起在逢甲大學任教，研究涵蓋半導體元件模擬、高熵合金、化學感測與氫能源。",
+      "bioEn": "Prof. Yeh received his PhD in chemistry from National Taiwan Normal University. He studied surface chemistry at Taiwan Tech and conducted first-principles simulations at Japan’s National Institute for Materials Science. His group at Feng Chia University studies semiconductors, high-entropy alloys, chemical sensing and hydrogen energy.",
+      "careerZh": "2020– 逢甲大學材料科學與工程學系，歷任助理教授、副教授及教授\n2018–2020 日本物質・材料研究機構第一原理模擬團隊 客座研究員\n2016–2020 國立臺灣科技大學化學工程系 博士後研究員\n2011–2012 國立臺灣師範大學化學系 研究助理",
+      "careerEn": "2020– Assistant professor, associate professor and professor, Department of Materials Science and Engineering, Feng Chia University\n2018–2020 Guest researcher, First-Principles Simulation Group, National Institute for Materials Science, Japan\n2016–2020 Postdoctoral fellow in Chemical Engineering, National Taiwan University of Science and Technology\n2011–2012 Research assistant in Chemistry, National Taiwan Normal University",
+      "educationZh": "2012–2016 國立臺灣師範大學化學系 博士\n2009–2011 國立臺灣師範大學化學系 碩士\n2004–2008 國立高雄大學應用化學系 學士",
+      "educationEn": "2012–2016 PhD in Chemistry, National Taiwan Normal University\n2009–2011 MS in Chemistry, National Taiwan Normal University\n2004–2008 BS in Applied Chemistry, National University of Kaohsiung"
     }
   ]
 };

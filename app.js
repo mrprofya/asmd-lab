@@ -63,12 +63,6 @@ function renderCopy(){
    el.hidden=!subtitle?.trim()||subtitle===zh;
    el.textContent=subtitle;
  });
- const portrait=$('#portrait');
- const src=localImage(contact.portrait);
- portrait.hidden=!src;
- portrait.parentElement.classList.toggle('no-portrait',!src);
- if(src)portrait.src=src;
- portrait.alt=field('piName');
  const {phone,ext,email}=contact;
  const number=phone.replace(/[^\d+]/g,'');
  $('#phone').parentElement.hidden=!number;
@@ -227,6 +221,48 @@ function openTopic(i){
    (articles?'<h3>'+tr('相關論文','Related publications')+'</h3><div class="related">'+articles+'</div>':'')+'</div>');
 }
 
+// ASMD_INVESTIGATORS_V7
+const investigators=Array.isArray(site.investigators)&&site.investigators.length?site.investigators:[{
+ zh:copy.piName.zh,en:copy.piName.en,positionZh:copy.piPosition.zh,positionEn:copy.piPosition.en,
+ bioZh:copy.piBio.zh,bioEn:copy.piBio.en,careerZh:copy.piCareer.zh,careerEn:copy.piCareer.en,
+ educationZh:copy.piEducation.zh,educationEn:copy.piEducation.en,portrait:contact.portrait,
+ facultyUrl:contact.facultyUrl,orcidUrl:contact.orcidUrl,websiteUrl:'',email:'',extraZh:'',extraEn:''
+}];
+function investigatorLink(url,text){
+ const attrs=url?paperLink({link:url}):'';
+ return attrs?'<a class="text-button"'+attrs+'>'+esc(text)+'</a>':'';
+}
+function investigatorTimeline(text){
+ const lines=(text||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ return '<dl class="timeline">'+lines.map(line=>{
+   const parts=line.match(/^(\d\S*)\s+(.+)$/);
+   return '<div'+(parts?'':' class="undated"')+'><dt>'+esc(parts?.[1])+'</dt><dd>'+esc(parts?.[2]||line)+'</dd></div>';
+ }).join('')+'</dl>';
+}
+function renderInvestigators(){
+ const heading=tr('實驗室主持人',investigators.length>1?'Principal investigators':'Principal investigator');
+ const navLabel=$('#nav a[href="#pi"]');if(navLabel)navLabel.textContent=tr('主持人',investigators.length>1?'Principal Investigators':'Principal Investigator');
+ $('#pi').innerHTML=investigators.map((p,i)=>{
+   const src=localImage(p.portrait),name=tr(p.zh,p.en),position=tr(p.positionZh,p.positionEn),bio=tr(p.bioZh,p.bioEn);
+   const detail=tr(p.careerZh,p.careerEn)||tr(p.educationZh,p.educationEn)||tr(p.extraZh,p.extraEn);
+   const detailButton=detail?'<button class="button outline" data-investigator="'+i+'">'+icon('file')+'<span>'+tr('完整學經歷','Education & career')+'</span></button>':'';
+   const email=p.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)?'<a class="text-button" href="mailto:'+esc(encodeURIComponent(p.email).replace('%40','@'))+'">'+icon('mail')+esc(tr('電子郵件','Email'))+'</a>':'';
+   const actions=detailButton+investigatorLink(p.facultyUrl,tr('系所師資頁','Faculty profile'))+investigatorLink(p.orcidUrl,'ORCID')+investigatorLink(p.websiteUrl,tr('個人網站','Website'))+email;
+   return '<div class="wrap pi-block section investigator-block'+(src?'':' no-portrait')+'">'+
+      (src?'<img src="'+esc(src)+'" alt="'+esc(name)+'" width="750" height="750" loading="lazy">':'')+
+      '<div class="bio">'+(i===0?'<div class="section-title"><h2>'+esc(heading)+'</h2><span>'+esc(investigators.length>1?'Principal Investigators':'Principal Investigator')+'</span></div>':'')+
+      '<h3>'+esc(name)+'</h3>'+(position?'<p class="pi-pos">'+esc(position)+'</p>':'')+(bio?'<p class="bio-text">'+esc(bio)+'</p>':'')+
+      (actions?'<div class="row-actions investigator-actions">'+actions+'</div>':'')+'</div></div>';
+ }).join('');
+}
+function showInvestigator(index){
+ const p=investigators[index];if(!p)return;
+ const career=tr(p.careerZh,p.careerEn),education=tr(p.educationZh,p.educationEn),extra=tr(p.extraZh,p.extraEn);
+ openModal('<div class="modal-text no-cover"><h2 id="modal-title">'+esc(tr(p.zh,p.en))+'</h2>'+
+   (career?'<h3>'+tr('研究與教學經歷','Research and teaching')+'</h3>'+investigatorTimeline(career):'')+
+   (education?'<h3>'+tr('學歷','Education')+'</h3>'+investigatorTimeline(education):'')+
+   (extra?'<h3>'+tr('其他資訊','Additional information')+'</h3><p>'+esc(extra)+'</p>':'')+'</div>');
+}
 function timeline(key){
  const lines=field(key).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
  return '<dl class="timeline">'+lines.map(line=>{
@@ -273,6 +309,7 @@ document.addEventListener('click',e=>{
    const data=b.dataset;
    if(data.topic!==undefined)openTopic(Number(data.topic));
    if(data.modal)showInfo(data.modal);
+   if(data.investigator!==undefined)showInvestigator(Number(data.investigator));
    if(data.news!==undefined)showNews(Number(data.news));
    if(data.photo!==undefined)showPhoto(Number(data.photo),galleryPhotos);
    if(data.award!==undefined)showPhoto(Number(data.award),awardPhotos);
@@ -319,6 +356,51 @@ for(const [key,empty] of [['team',!members.length],['papers',!publications.lengt
  $('#'+key).hidden=true;
  $$('a[href="#'+key+'"]').forEach(a=>a.hidden=true);
 }
+// ASMD_CUSTOM_PAGES_V6
+const customPages=(Array.isArray(site.customPages)?site.customPages:[]).filter(p=>p.published&&/^custom-[a-f0-9]{24}$/.test(p.id));
+function mountCustomPages(){
+ if(!customPages.length)return;
+ const nav=$('#nav'),contactSection=$('#contact');
+ $('header').classList.add('asmd-has-custom');
+ const items=customPages.map(p=>'<a href="#'+p.id+'" data-en="'+esc(p.titleEn)+'">'+esc(p.titleZh)+'</a>').join('');
+ nav.querySelector('.compact-contact').insertAdjacentHTML('beforebegin',items);
+ contactSection.insertAdjacentHTML('beforebegin',customPages.map(p=>'<section id="'+p.id+'" class="wrap section custom-page" aria-labelledby="'+p.id+'-title"></section>').join(''));
+}
+function renderCustomPages(){
+ for(const p of customPages){
+   const intro=tr(p.introZh,p.introEn);
+   const content=p.items.map(item=>{
+     const src=localImage(item.src),body=tr(item.bodyZh,item.bodyEn);
+     const attrs=item.link?paperLink({link:item.link}):'';
+     const linkText=tr(item.linkZh,item.linkEn)||tr('查看詳細資訊','Learn more');
+     return '<article class="custom-entry'+(src?' has-image':'')+'"><div class="custom-entry-text"><h3>'+esc(tr(item.titleZh,item.titleEn))+'</h3>'+
+       (body?'<p>'+esc(body)+'</p>':'')+(attrs?'<a class="custom-entry-link text-button"'+attrs+'>'+esc(linkText)+icon('link')+'</a>':'')+'</div>'+
+       (src?'<img class="custom-entry-image" loading="lazy" src="'+esc(src)+'" alt="'+esc(tr(item.titleZh,item.titleEn))+'">':'')+'</article>';
+   }).join('');
+   $('#'+p.id).innerHTML='<div class="heading"><div class="section-title"><h2 id="'+p.id+'-title">'+esc(tr(p.titleZh,p.titleEn))+'</h2>'+
+      (p.titleEn?'<span>'+esc(p.titleEn)+'</span>':'')+'</div></div>'+
+      (intro?'<p class="custom-intro">'+esc(intro)+'</p>':'')+
+      (content?'<div class="custom-entries">'+content+'</div>':intro?'':'<p class="note">'+tr('內容即將更新。','Content will be updated soon.')+'</p>');
+ }
+}
+function fitCustomNavigation(){
+ if(!customPages.length)return;
+ const header=$('header'),nav=$('#nav');
+ const wasCompact=header.classList.contains('asmd-nav-compact');
+ header.classList.remove('asmd-nav-compact');
+ const compact=innerWidth>1080&&nav.scrollWidth>nav.clientWidth+1;
+ header.classList.toggle('asmd-nav-compact',compact);
+ if(wasCompact&&!compact&&innerWidth>1080)setMenu(false);
+}
+mountCustomPages();
+if(customPages.length){
+ window.addEventListener('resize',fitCustomNavigation);
+ if(document.fonts?.ready)document.fonts.ready.then(fitCustomNavigation);
+ window.addEventListener('load',()=>{
+   const target=customPages.find(p=>'#'+p.id===window.location.hash);
+   if(target)document.getElementById(target.id)?.scrollIntoView({behavior:'instant'});
+ },{once:true});
+}
 const links=$$('nav a:not(.compact-contact), .contact-btn').filter(a=>!a.hidden);
 const sections=links.map(a=>$(a.hash));
 function markNav(){
@@ -337,6 +419,7 @@ function render(){
  document.documentElement.lang=en?'en':'zh-Hant-TW';
  $$('[data-en]').forEach(el=>el.textContent=tr(el.dataset.zh,el.dataset.en));
  renderCopy();
+ renderInvestigators();
  $('#lang span').textContent=tr('EN','繁中');
  search.placeholder=tr('搜尋論文、作者或期刊','Title, author or journal');
  year.options[0].textContent=tr('所有年份','All years');
@@ -348,7 +431,7 @@ function render(){
   ['#year','發表年份','Year published'],['#search','搜尋論文、作者或期刊','Search by title, author or journal']
  ];
  labels.forEach(([s,z,e])=>$(s).setAttribute('aria-label',tr(z,e)));
- renderResearch();renderNews();renderMembers();renderPapers();renderLife();markNav();
+ renderResearch();renderNews();renderMembers();renderPapers();renderLife();renderCustomPages();fitCustomNavigation();markNav();
 }
 $('#lang').onclick=()=>{
  const current=sections[links.findIndex(a=>a.hasAttribute('aria-current'))];
